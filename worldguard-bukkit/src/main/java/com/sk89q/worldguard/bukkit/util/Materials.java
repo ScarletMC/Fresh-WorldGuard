@@ -80,6 +80,7 @@ public final class Materials {
         ENTITY_ITEMS.put(EntityType.EGG, Material.EGG);
         ENTITY_ITEMS.put(EntityType.ARMOR_STAND, Material.ARMOR_STAND);
         ENTITY_ITEMS.put(EntityType.END_CRYSTAL, Material.END_CRYSTAL);
+        ENTITY_ITEMS.put(EntityType.CUSHION, Material.WHITE_CUSHION);
 
         // All boat items should have an entity equivalent, so we can use the tag to map them out.
         Tag.ITEMS_BOATS.getValues().forEach(mat -> {
@@ -488,6 +489,7 @@ public final class Materials {
         MATERIAL_FLAGS.put(Material.SUGAR, 0);
         MATERIAL_FLAGS.put(Material.COOKIE, 0);
         MATERIAL_FLAGS.put(Material.MAP, 0);
+        putMaterialTag(Tag.ITEMS_CLONABLE_MAPS, 0);
         MATERIAL_FLAGS.put(Material.SHEARS, 0);
         MATERIAL_FLAGS.put(Material.MELON_SLICE, 0);
         MATERIAL_FLAGS.put(Material.PUMPKIN_SEEDS, 0);
@@ -601,6 +603,7 @@ public final class Materials {
         MATERIAL_FLAGS.put(Material.TRIDENT, 0);
         MATERIAL_FLAGS.put(Material.TROPICAL_FISH, 0);
         MATERIAL_FLAGS.put(Material.TROPICAL_FISH_BUCKET, 0);
+        MATERIAL_FLAGS.put(Material.SULFUR_CUBE_BUCKET, 0);
 
         MATERIAL_FLAGS.put(Material.CREEPER_BANNER_PATTERN, 0);
         MATERIAL_FLAGS.put(Material.FLOWER_BANNER_PATTERN, 0);
@@ -746,6 +749,7 @@ public final class Materials {
         MATERIAL_FLAGS.put(Material.MOSS_BLOCK, 0);
         MATERIAL_FLAGS.put(Material.HANGING_ROOTS, 0);
         MATERIAL_FLAGS.put(Material.POINTED_DRIPSTONE, 0);
+        MATERIAL_FLAGS.put(Material.DRIPSTONE_BLOCK, 0);
 
         // 1.19
         MATERIAL_FLAGS.put(Material.MUD, 0);
@@ -1083,6 +1087,7 @@ public final class Materials {
         return switch (type) {
             case LAVA_BUCKET -> Material.LAVA;
             case WATER_BUCKET -> Material.WATER;
+            case POWDER_SNOW_BUCKET -> Material.POWDER_SNOW;
             default -> Material.WATER;
         };
     }
@@ -1197,10 +1202,10 @@ public final class Materials {
     }
 
     /**
-     * Test whether the given material is a cushion item, which places a cushion entity.
+     * Test whether the given material is a Cushion.
      *
      * @param material the material
-     * @return true if a cushion
+     * @return true if a Cushion item
      */
     public static boolean isCushion(Material material) {
         return Tag.ITEMS_CUSHIONS.isTagged(material);
@@ -1342,7 +1347,7 @@ public final class Materials {
     }
 
     public static boolean isBed(Material material) {
-        return Tag.BEDS.isTagged(material);
+        return Tag.BEDS.isTagged(material) || material == Material.STRAW_BED;
     }
 
     public static boolean isAnvil(Material material) {
@@ -1618,5 +1623,20 @@ public final class Materials {
 
     public static boolean isSculkGrowth(Material mat) {
         return mat == Material.SCULK || mat == Material.SCULK_VEIN;
+    }
+
+    public static boolean isCauldron(Material mat) {
+        return switch (mat) {
+            case CAULDRON, LAVA_CAULDRON, POWDER_SNOW_CAULDRON, WATER_CAULDRON -> true;
+            default -> false;
+        };
+    }
+
+    // Other buckets containing mobs cannot be placed inside cauldrons
+    public static boolean isCauldronBucketType(Material mat) {
+        return switch (mat) {
+            case WATER_BUCKET, LAVA_BUCKET, POWDER_SNOW_BUCKET -> true;
+            default -> false;
+        };
     }
 }

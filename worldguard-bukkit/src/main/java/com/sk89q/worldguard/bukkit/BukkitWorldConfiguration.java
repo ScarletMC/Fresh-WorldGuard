@@ -92,7 +92,7 @@ public class BukkitWorldConfiguration extends YamlWorldConfiguration {
         plugin.createDefaultConfiguration(configFile, "config_world.yml");
         plugin.createDefaultConfiguration(blacklistFile, "blacklist.txt");
 
-        config = new YAMLProcessor(configFile, true, YAMLFormat.EXTENDED);
+        config = new YAMLProcessor(configFile.toPath(), true, YAMLFormat.EXTENDED);
         loadConfiguration();
 
         if (summaryOnStart) {
