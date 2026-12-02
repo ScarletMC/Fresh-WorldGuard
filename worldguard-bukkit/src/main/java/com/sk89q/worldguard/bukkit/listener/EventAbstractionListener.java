@@ -1084,7 +1084,7 @@ public class EventAbstractionListener extends AbstractListener {
         handleInventoryHolderUse(event, create(event.getPlayer()), holder);
     }
 
-    @EventHandler(ignoreCancelled = true)
+    // Disabled
     @SuppressWarnings({"rawtypes", "unchecked"})
     public void onInventoryMoveItem(InventoryMoveItemEvent event) {
         InventoryHolder causeHolder = PaperInterop.getHolder(event.getInitiator(), false);
